@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{color-scheme:dark;--bg:#080a12;--panel:rgba(20,23,39,.72);--line:rgba(255,255,255,.09);--muted:#9699ad;--violet:#a58aff;--cyan:#68d9f5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#f7f7fc;font-family:'DM Sans','Noto Sans JP',sans-serif;overflow-x:hidden}
+button,input{font:inherit}
+::selection{background:#9b7bff55}
+.app-bg{position:relative;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#35245f 0%,transparent 42%),radial-gradient(ellipse at 90% 45%,#102d45 0%,transparent 32%),#080a12}
+.app-bg:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+.container{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid var(--line);box-shadow:0 24px 90px rgba(0,0,0,.24);backdrop-filter:blur(22px)}
+.muted{color:var(--muted)}
+.eyebrow{font-size:11px;letter-spacing:.2em;font-weight:800;color:#bbaaff}
+.gradient-text{background:linear-gradient(100deg,#fff 5%,#c7b5ff 48%,#74def7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 25px;color:#0b0915;font-weight:800;background:linear-gradient(100deg,#c7b4ff,#8eafff 60%,#75e3ef);box-shadow:0 10px 40px #8b73ff44;transition:.25s;cursor:pointer}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 14px 48px #8b73ff66}
+.ghost-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:13px 19px;background:#ffffff08;color:#fff;cursor:pointer;transition:.2s}
+.ghost-btn:hover{background:#ffffff14}
+.field{width:100%;border:1px solid #ffffff20;background:#090c18;color:white;border-radius:16px;padding:16px 18px;font-size:22px;font-weight:700;outline:none}
+.field:focus{border-color:#a58aff;box-shadow:0 0 0 4px #a58aff22}
+.choice{border:1px solid #ffffff18;background:#ffffff06;border-radius:16px;padding:14px 16px;text-align:left;color:#fff;cursor:pointer;transition:.2s}
+.choice:hover,.choice.selected{border-color:#a58aff;background:#a58aff18}
+.progress{height:3px;background:#ffffff15;border-radius:10px;overflow:hidden}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,#a58aff,#68d9f5);transition:width .35s}
+.orb{position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none;animation:float 8s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes pulse{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@media(max-width:640px){.container{width:min(100% - 28px,1120px)}.field{font-size:20px}.primary-btn{width:100%}.hero-title{font-size:clamp(42px,13vw,66px)!important}}
