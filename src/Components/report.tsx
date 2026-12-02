@@ -6,9 +6,9 @@ import { ArrowUpRight,Download,Share2,RotateCcw,ShieldCheck,Sparkles } from "luc
 import { Area,AreaChart,CartesianGrid,ResponsiveContainer,Tooltip,XAxis,YAxis } from "recharts";
 import { assetsFor,calculate,futureValue,yen,type Answers } from "@/lib/finance";
 import { trackEvent } from "@/lib/analytics";
-import AdSlot from "@/components/ad-slot";
-import PartnerCard from "@/components/partner-card";
-import PremiumCard from "@/components/premium-card";
+import AdSlot from "@/Components/ad-slot";
+import PartnerCard from "@/Components/partner-card";
+import PremiumCard from "@/Components/premium-card";
 export default function Report({answers,onReset}:{answers:Answers;onReset:()=>void}) {
  const report=calculate(answers),shareRef=useRef<HTMLDivElement>(null),[saving,setSaving]=useState(false);
  const assets=assetsFor(report.future);
