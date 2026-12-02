@@ -4,12 +4,15 @@ import Script from "next/script";
 export default function AdSlot({placement}:{placement:"report"|"guide"}){
  const client=process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
  const slot=placement==="report"?process.env.NEXT_PUBLIC_ADSENSE_REPORT_SLOT:process.env.NEXT_PUBLIC_ADSENSE_GUIDE_SLOT;
- useEffect(()=>{
-  if(!client||!slot)return;
-  try{(window as Window & {adsbygoogle?:unknown[]}).adsbygoogle=(window as Window & {adsbygoogle?:unknown[]}).adsbygoogle||[];
-   ((window as Window & {adsbygoogle:unknown[]}).adsbygoogle).push({});
-  }catch{}
- },[client,slot]);
+  useEffect(()=>{
+   if(!client||!slot)return;
+   try{
+    const w=window as Window & {adsbygoogle?:unknown[]};
+    const ads=w.adsbygoogle||[];
+    ads.push({});
+    w.adsbygoogle=ads;
+   }catch{}
+  },[client,slot]);
  if(!client||!slot)return null;
  return <div className="my-8 rounded-2xl border border-white/10 p-3">
   <p className="muted text-[10px] mb-2">広告</p>
