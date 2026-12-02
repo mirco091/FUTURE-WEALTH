@@ -2,10 +2,10 @@
 import { useEffect,useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight,Orbit,Sparkles,ShieldCheck,Zap,Users,TrendingUp,Gift } from "lucide-react";
-import Diagnosis from "@/components/diagnosis";
-import Report from "@/components/report";
-import ConsentBanner from "@/components/consent-banner";
-import AnalyticsLoader from "@/components/analytics-loader";
+import Diagnosis from "@/Components/diagnosis";
+import Report from "@/Components/report";
+import ConsentBanner from "@/Components/consent-banner";
+import AnalyticsLoader from "@/Components/analytics-loader";
 import type { Answers } from "@/lib/finance";
 import { trackEvent } from "@/lib/analytics";
 export default function Home() {
